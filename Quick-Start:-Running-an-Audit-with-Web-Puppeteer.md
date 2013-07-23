@@ -72,5 +72,3 @@ So the full audit run looks like this:
         puppet.assert(auditResults.numErrors() == 0);
       });
     }
-
-## Example output

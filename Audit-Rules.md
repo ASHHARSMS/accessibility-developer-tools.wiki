@@ -154,6 +154,24 @@ High-contrast mode on many browsers causes the background images to be disabled.
 
 An element which is inaccessible to a user using a mouse, but accessible to a user using the keyboard, often indicates that the element should be invisible to all users. This may be achieved by either making the element invisible using CSS `display: none` or `visibility: hidden`, or if the element is intended to be partially obscured but unusable then it can be hidden from assistive technology using the `aria-hidden` attribute.
 
+Note: this warning may be shown when a focusable element has zero area due to its child element having a float property. In this case, the issue is that this means that the focusable element will not have a focus ring drawn and may not be easy for screenreader users to navigate to, and it may be fixed by floating the focusable element rather than the child element. An example of this is below.
+
+**Good:**
+
+    <!-- Good: focusable element has non-zero area -->
+    <a href="http://www.google.com" style="float: left">
+      <img src="http://www.google.com/images/srpr/logo11w.png"
+           width="269" height="95" alt="Google" >
+    </a>
+
+**Bad:**
+
+    <!-- Bad: focusable element has zero area due to floated child element -->
+    <a href="http://www.google.com">
+      <img src="http://www.google.com/images/srpr/logo11w.png"
+           style="float: left" width="269" height="95" alt="Google" >
+    </a>
+
 ## <font color="#900"> AX_FOCUS_02: </font> Elements with onclick handlers must be focusable
 
 **Good:**

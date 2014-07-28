@@ -72,54 +72,59 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 
 **Good:**
 
-    <!-- Good: Labeled using aria-labelledby -->
-    <div id="address_label">Enter your address</div>
-    <input aria-labelledby="address_label">
+```html
+<!-- Good: Labeled using aria-labelledby -->
+<div id="address_label">Enter your address</div>
+<input aria-labelledby="address_label">
 
-    <!-- Good: Labeled using aria-label -->
-    <input aria-label="Enter your address">
+<!-- Good: Labeled using aria-label -->
+<input aria-label="Enter your address">
 
-    <!-- Good: Using placeholder text -->
-    <input placeholder="Enter your address">
+<!-- Good: Using placeholder text -->
+<input placeholder="Enter your address">
 
-    <!-- Good: using label/for= -->
-    <label for="address">Enter your address</label>
-    <input id="address">
+<!-- Good: using label/for= -->
+<label for="address">Enter your address</label>
+<input id="address">
 
-    <!-- Good: using label-wrapped -->
-    <!-- In this case both "Address:" and the contents of the text field will be read. -->
-    <label>
-      Address:
-      <input>
-    </label>
+<!-- Good: using label-wrapped -->
+<!-- In this case both "Address:" and the contents of the text field will be read. -->
+<label>
+  Address:
+  <input>
+</label>
 
-    <!-- Ok: using title attribute -->
-    <input title="Enter your address">
+<!-- Ok: using title attribute -->
+<input title="Enter your address">
 
-    <!-- Good: video element has label -->
-    <video controls id="video">
-      <source src="video.webm" type="video/webm"/>
-    </video>
-    <label for="video">Video of ducklings</label>
+<!-- Good: video element has label -->
+<video controls id="video">
+  <source src="video.webm" type="video/webm"/>
+</video>
+<label for="video">Video of ducklings</label>
+```
 
 **Bad:**
 
-    <div>
-      Enter your address:
-      <input id="address">                <!-- Bad: label not associated with control -->
-    </div>
+```html
+<div>
+  Enter your address:
+  <input id="address">                <!-- Bad: label not associated with control -->
+</div>
 
-    <button class="enter_site"></button>  <!-- Bad: button has no text description -->
+<button class="enter_site"></button>  <!-- Bad: button has no text description -->
+```
 
 Unlabelled controls cause problems for users of assistive technology, as it can be unclear what the purpose of the control is. Particularly in cases where the label is not near the control in the document order, the user may have no way of knowing what the control is for.
 
 Assistive technology will speak the name of a form element only if it is labelled using one of the following techniques:
-  ** `aria-labelledby` attribute
-  ** `aria-label` attribute
-  ** HTML `<label>`
-  ** `alt` attribute, for `<img>` or `<input type='img'>` elements
-  ** `placeholder` attribute for text boxes
-  ** `title` attribute as a last resort.
+
+  * `aria-labelledby` attribute
+  * `aria-label` attribute
+  * HTML `<label>`
+  * `alt` attribute, for `<img>` or `<input type='img'>` elements
+  * `placeholder` attribute for text boxes
+  * `title` attribute as a last resort.
 
 The [WAI ARIA text alternative computation guide](http://www.w3.org/TR/wai-aria-implementation/#mapping_additional_nd_te) outlines what user agents should do to calculate a text alternative for an element.
 
@@ -127,22 +132,26 @@ The [WAI ARIA text alternative computation guide](http://www.w3.org/TR/wai-aria-
 
 **Good:**
 
-    <!-- Good: alt value provides alternative content for the image. -->
-    <img src="flowers.jpg" alt="A vase containing a dozen red roses">
+```html
+<!-- Good: alt value provides alternative content for the image. -->
+<img src="flowers.jpg" alt="A vase containing a dozen red roses">
 
-    <!-- Good: image used for presentation has an empty alt value -->
-    <img src="line.png" alt="">
+<!-- Good: image used for presentation has an empty alt value -->
+<img src="line.png" alt="">
 
-    <!-- Good: image used for presentation has an ARIA role of "presentation" -->
-    <img src="dot.png" role="presentation">
+<!-- Good: image used for presentation has an ARIA role of "presentation" -->
+<img src="dot.png" role="presentation">
+```
 
 **Bad:**
 
-    <!-- Bad: no alternative content provided for informative image -->
-    <img src="stateDiagram.jpg">
+```html
+<!-- Bad: no alternative content provided for informative image -->
+<img src="stateDiagram.jpg">
 
-    <!-- Bad: presentational image may not be hidden from assistive technology -->
-    <img src="horizontalLine.jpg">
+<!-- Bad: presentational image may not be hidden from assistive technology -->
+<img src="horizontalLine.jpg">
+```
 
 An `img` element may contain information which is part of the page, or may be used to help create they graphic layout of the page. To an assistive technology user, the contents of the image may be inaccessible (for example, a blind user using a screenreader would not be able to see the image), so alternative content should be provided if the image contains information (such as a photograph or diagram), or it should be hidden from assistive technology if its role is purely presentational.
 
@@ -166,59 +175,69 @@ Note: this warning may be shown when a focusable element has zero area due to it
 
 **Good:**
 
-    <!-- Good: focusable element has non-zero area -->
-    <a href="http://www.google.com" style="float: left">
-      <img src="http://www.google.com/images/srpr/logo11w.png"
-           width="269" height="95" alt="Google" >
-    </a>
+```html
+<!-- Good: focusable element has non-zero area -->
+<a href="http://www.google.com" style="float: left">
+  <img src="http://www.google.com/images/srpr/logo11w.png"
+       width="269" height="95" alt="Google" >
+</a>
+```
 
 **Bad:**
 
-    <!-- Bad: focusable element has zero area due to floated child element -->
-    <a href="http://www.google.com">
-      <img src="http://www.google.com/images/srpr/logo11w.png"
-           style="float: left" width="269" height="95" alt="Google" >
-    </a>
+```html
+<!-- Bad: focusable element has zero area due to floated child element -->
+<a href="http://www.google.com">
+  <img src="http://www.google.com/images/srpr/logo11w.png"
+       style="float: left" width="269" height="95" alt="Google" >
+</a>
+```
 
 ## <font color="#900"> AX_FOCUS_02: </font> Elements with onclick handlers must be focusable
 
 **Good:**
 
-    <!-- Good: span with onclick attribute is in the tab order -->
-    <span onclick="doSomething();" tabindex="0">Click me!</span>
+```html
+<!-- Good: span with onclick attribute is in the tab order -->
+<span onclick="doSomething();" tabindex="0">Click me!</span>
 
-    <!-- Good: span with onclick attribute may be focused programmatically -->
-    <span onclick="doSomething();" tabindex="-1">Click me too!</span>
+<!-- Good: span with onclick attribute may be focused programmatically -->
+<span onclick="doSomething();" tabindex="-1">Click me too!</span>
 
-    <!-- Good: button with click event listener set via Javascript is inherently focusable -->
-    <button id="button">Click me as well!</button>
-    <script>
-      document.getElementById("button").addEventListener("click", doSomething);
-    </script>
+<!-- Good: button with click event listener set via Javascript is inherently focusable -->
+<button id="button">Click me as well!</button>
+<script>
+  document.getElementById("button").addEventListener("click", doSomething);
+</script>
 
-    <!-- Good: anchor element with href is inherently focusable -->
-    <a href="javascript:void(0);" onclick="doSomething();">Click ALL the things!</a>
+<!-- Good: anchor element with href is inherently focusable -->
+<a href="javascript:void(0);" onclick="doSomething();">Click ALL the things!</a>
+```
 
 **Bad:**
 
-    <!-- Bad: span with onclick attribute has no tabindex -->
-    <span onclick="submitForm();">Submit</span>
+```html
+<!-- Bad: span with onclick attribute has no tabindex -->
+<span onclick="submitForm();">Submit</span>
 
-    <!-- Bad: anchor element without href is not focusable -->
-    <a onclick="showNextPage();">Next page</a>
+<!-- Bad: anchor element without href is not focusable -->
+<a onclick="showNextPage();">Next page</a>
+```
 
 Elements which have click handlers but are not focusable can not be used by keyboard-only users.
 
 To make an element focusable, you can either set the `tabindex` property, or use an element type which is inherently focusable.
 
 `tabindex` may be used in one of the following ways:
-  ** `tabindex="0"` will put the element in the document's tab order in its 'natural' (i.e. DOM) order.
-  ** Setting a value greater than 0 for `tabindex` will put the element at that position in the document tab order. For example, setting `tabindex="5"` will ensure that that element is 5th in the document tab order. Ideally, either all `tabindex` values on a page should be greater than 0, or else they should all be 0, otherwise the tab order may be unpredictable.
-  ** Setting `tabindex` to a negative value will allow the element to be focused programmatically, but not place it in the tab order. This can be useful for elements which should be keyboard accessible, but not accessible via the tab order, such as a value in a pop-up menu.
+
+  * `tabindex="0"` will put the element in the document's tab order in its 'natural' (i.e. DOM) order.
+  * Setting a value greater than 0 for `tabindex` will put the element at that position in the document tab order. For example, setting `tabindex="5"` will ensure that that element is 5th in the document tab order. Ideally, either all `tabindex` values on a page should be greater than 0, or else they should all be 0, otherwise the tab order may be unpredictable.
+  * Setting `tabindex` to a negative value will allow the element to be focused programmatically, but not place it in the tab order. This can be useful for elements which should be keyboard accessible, but not accessible via the tab order, such as a value in a pop-up menu.
 
 Elements which are inherently focusable are:
-  ** `<input>`, `<button>`, `<select>` and `<textarea>` elements which are not disabled, and
-  ** `<a>` or `<area>` elements with an `href` attribute.
+
+  * `<input>`, `<button>`, `<select>` and `<textarea>` elements which are not disabled, and
+  * `<a>` or `<area>` elements with an `href` attribute.
 
 # Color
 
@@ -226,30 +245,34 @@ Elements which are inherently focusable are:
 
 **Good:**
 
-    <!-- Good: unstyled text will use the user agent stylesheet, which is likely to
-         be high contrast by default, or else be set by the user to a preferable
-         scheme. -->
-    <p>Some text.</p>
+```html
+<!-- Good: unstyled text will use the user agent stylesheet, which is likely to
+     be high contrast by default, or else be set by the user to a preferable
+     scheme. -->
+<p>Some text.</p>
 
-    <!-- Good: light text on a dark background with a contrast ratio > 4.5 -->
-    <style>
-    .code {
-      /** Contrast ratio 15.30:1 **/
-      color: lime;
-      background-color: black;
-      font-family: Monaco, 'Lucida Console', monospace;
-    }
-    </style>
-    <div class="code">static void int main()</div>
+<!-- Good: light text on a dark background with a contrast ratio > 4.5 -->
+<style>
+.code {
+  /** Contrast ratio 15.30:1 **/
+  color: lime;
+  background-color: black;
+  font-family: Monaco, 'Lucida Console', monospace;
+}
+</style>
+<div class="code">static void int main()</div>
+```
 
 **Bad:**
 
-    <!-- Bad: small text with a contrast ratio of less than 4.5:1 -->
-    <p style="color: gray">  <!-- Contrast ratio 3.95:1 -->
-    Warning: this product should not be used by any minor without adult supervision.
+```html
+<!-- Bad: small text with a contrast ratio of less than 4.5:1 -->
+<p style="color: gray">  <!-- Contrast ratio 3.95:1 -->
+Warning: this product should not be used by any minor without adult supervision.
 
-    <!-- Bad: large text with a contrast ratio of less than 3.0:1 -->
-    <h1 style="color: #BBB">Very subtle heading</h1>  <!-- Contrast ratio 1.92:1 -->
+<!-- Bad: large text with a contrast ratio of less than 3.0:1 -->
+<h1 style="color: #BBB">Very subtle heading</h1>  <!-- Contrast ratio 1.92:1 -->
+```
 
 Low-contrast ratio text is difficult to read for many users with low vision, or even users with good vision in brightly-lit situations or on low-contrast displays.
 
@@ -265,18 +288,22 @@ To debug contrast ratio problems, or if you wish to adhere to the more stringent
 
 **Good:**
 
-    <!-- Good: Video with caption track -->
-    <video controls>
-        <source src="video.webm" type="video/webm" />
-        <track kind="captions" src="captions.vtt" type="text/vtt" srclang="en" label="English Captions" default />
-    </video>
+```html
+<!-- Good: Video with caption track -->
+<video controls>
+    <source src="video.webm" type="video/webm" />
+    <track kind="captions" src="captions.vtt" type="text/vtt" srclang="en" label="English Captions" default />
+</video>
+```
 
 **Bad:**
 
-    <!-- Bad: No accessible content -->
-    <video controls>
-        <source src="video.webm" type="video/webm" />
-    </video>
+```html
+<!-- Bad: No accessible content -->
+<video controls>
+    <source src="video.webm" type="video/webm" />
+</video>
+```
 
 Some modern browsers support the `<track>` element, which can be used to provide ccaption and subtitle tracks. Providing captions (as opposed to subtitles, which are in a language other than the language spoken in the video) makes the video accessible to deaf and hard-of-hearing users.
 

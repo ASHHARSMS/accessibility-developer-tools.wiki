@@ -4,14 +4,18 @@
 
 **Good:**
 
-    <div role="button"></div>     <!-- Good: "button" is a valid ARIA role -->
-    <div></div>                   <!-- Good: No ARIA role -->
+```html
+<div role="button"></div>     <!-- Good: "button" is a valid ARIA role -->
+<div></div>                   <!-- Good: No ARIA role -->
+```
 
 **Bad:**
 
-    <div role="datepicker"></div> <!-- Bad: "datepicker" is not an ARIA role -->
-    <div role="range"></div>      <!-- Bad: "range" is an _abstract_ ARIA role -->
-    <div role=""></div>           <!-- Bad: An empty ARIA role is not allowed -->
+```html
+<div role="datepicker"></div> <!-- Bad: "datepicker" is not an ARIA role -->
+<div role="range"></div>      <!-- Bad: "range" is an _abstract_ ARIA role -->
+<div role=""></div>           <!-- Bad: An empty ARIA role is not allowed -->
+```
 
 The ARIA roles model requires that elements with a `role` attribute use a valid, non-abstract ARIA role. Each non-abstract ARIA role is mapped on to a known set of behavior by the user agent or assistive technology, so using an unknown role will result in the desired behavior not being available to the user.
 
@@ -21,30 +25,34 @@ You can find a list of valid ARIA roles, along with descriptions and information
 
 **Good:**
 
-    <!-- Good: aria-labelledby element exists -->
-    <div id="label-element">
-      Label for text input
-    </div>
-    <input type="text" aria-labelledby="label-element"></input>
+```html
+<!-- Good: aria-labelledby element exists -->
+<div id="label-element">
+  Label for text input
+</div>
+<input type="text" aria-labelledby="label-element"></input>
 
-    <!-- Good: aria-labelledby can refer to an element which is hidden from the page -->
-    <div id="hidden-label-element" style="display: none">
-      Hidden label
-    </div>
-    <input type="text" aria-labelledby="hidden-label-element"></input>
+<!-- Good: aria-labelledby can refer to an element which is hidden from the page -->
+<div id="hidden-label-element" style="display: none">
+  Hidden label
+</div>
+<input type="text" aria-labelledby="hidden-label-element"></input>
 
-    <!-- Good: aria-labelledby can take multiple values -->
-    <div id="address">Address:</div>
-    <span id="street">Street</span>
-    <input type="text" aria-labelledby="address street"></input>
-    <span id="city">City</span>
-    <input type="text" aria-labelledby="address city"></input>
+<!-- Good: aria-labelledby can take multiple values -->
+<div id="address">Address:</div>
+<span id="street">Street</span>
+<input type="text" aria-labelledby="address street"></input>
+<span id="city">City</span>
+<input type="text" aria-labelledby="address city"></input>
+```
 
 **Bad:**
 
-    <!-- Bad: typo in aria-labelledby value -->
-    <div id="my-label">Label for text input</div>
-    <input type="text" aria-labelledby="the-label"></input>
+```html
+<!-- Bad: typo in aria-labelledby value -->
+<div id="my-label">Label for text input</div>
+<input type="text" aria-labelledby="the-label"></input>
+```
 
 `aria-labelledby` is an attribute used to create an accessible label for any element. Its value an IDRef list, i.e. a space-separated list of element IDs, which are concatenated together to create the text alternative for the element. It can refer to any element, including the labeled element itself.
 

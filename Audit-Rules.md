@@ -239,6 +239,10 @@ Elements which are inherently focusable are:
   * `<input>`, `<button>`, `<select>` and `<textarea>` elements which are not disabled, and
   * `<a>` or `<area>` elements with an `href` attribute.
 
+## <font color="#900"> AX_FOCUS_03: </font> Avoid positive integer values for tabIndex
+
+_stub_
+
 # Color
 
 ## <font color="#900"> AX_COLOR_01: </font> Text elements should have a reasonable contrast ratio

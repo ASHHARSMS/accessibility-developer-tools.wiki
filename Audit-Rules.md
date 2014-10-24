@@ -159,6 +159,10 @@ The image may be hidden from assistive technology by either setting an empty `al
 
 Basic alternative content can be provided via the `alt` value (also used as fallback content in many contexts, such as when the image doesn't load, or by web crawlers), and a longer description may be provided using `aria-describedby`.
 
+## <font color="#900"> AX_TEXT_03: </font> Labels should only contain one control or link
+
+stub
+
 # Image
 
 ## <font color="#900"> AX_IMAGE_01: </font> Meaningful images should not be used in element backgrounds

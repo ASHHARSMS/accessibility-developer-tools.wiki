@@ -62,9 +62,29 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 
 ## <font color="#900"> AX_ARIA_03: </font> Elements with ARIA roles must have all required attributes for that role
 
+**Good:**
+
+```html
+<!-- Good: the checkbox role requires the aria-checked state -->
+<span role="checkbox" aria-checked="false" aria-labelledby="foo" tabindex="0"></span>
+```
+
+**Bad:**
+
+```html
+<!-- Bad: the checkbox role requires the aria-checked state -->
+<span role="checkbox" aria-labelledby="foo" tabindex="0"></span>
+```
+
+The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#requiredState) has more information on "Required States and Properties"
+
 ## <font color="#900"> AX_ARIA_04: </font> ARIA state and property values must be valid
 
 ## <font color="#900"> AX_ARIA_05: </font> `role=main` should only appear on significant elements
+
+## <font color="#900"> AX_ARIA_06: </font> `aria-owns` should not be used if ownership is implicit in the DOM
+
+## <font color="#900"> AX_ARIA_07: </font> An element's ID must not be present in more that one aria-owns attribute at any time
 
 # Text
 

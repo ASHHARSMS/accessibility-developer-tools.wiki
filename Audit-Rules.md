@@ -19,7 +19,7 @@
 
 The ARIA roles model requires that elements with a `role` attribute use a valid, non-abstract ARIA role. Each non-abstract ARIA role is mapped on to a known set of behavior by the user agent or assistive technology, so using an unknown role will result in the desired behavior not being available to the user.
 
-You can find a list of valid ARIA roles, along with descriptions and information on additional required attributes, on the <http://www.w3.org/TR/wai-aria/roles#roles_categorization WAI-ARIA site>.
+You can find a list of valid ARIA roles, along with descriptions and information on additional required attributes, on the [WAI-ARIA site](http://www.w3.org/TR/wai-aria/roles#roles_categorization).
 
 ## <font color="#900"> AX_ARIA_02: </font> `aria-labelledby` attributes should refer to an element which exists in the DOM
 

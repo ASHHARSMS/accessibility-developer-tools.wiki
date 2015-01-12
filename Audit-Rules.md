@@ -253,9 +253,45 @@ This audit rule  will warn you if it finds an `aria-*` attribute that is not lis
 
 ## <font color="#900"> AX_ARIA_12: </font> This element does not support ARIA roles, states and properties
 
+Some HTML elements should not be given ARIA attributes.
+This is often because they are not visible, for example `meta`, `html`, `script`, `style`.
+
+**Bad:**
+
+```html
+<!-- Bad: the meta element should not be given any ARIA attributes -->
+<meta charset="UTF-8" aria-hidden="false">
+```
+
+**Good:**
+
+```html
+<!-- Good: the meta element should not be given any ARIA attributes -->
+<meta charset="UTF-8">
+```
+
 # HTML
 
 ## <font color="#900"> AX_HTML_01: </font> The web page should have the content's human language indicated in the markup
+
+[WCAG 2.0, Guideline 3.1.1](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#meaning-doc-lang-id) requires that
+> "The default human language of each Web page can be programmatically determined"
+
+**Bad:**
+
+```html
+<!-- Bad: the default human language has not been specified -->
+<!DOCTYPE html>
+<html>
+```
+
+**Good:**
+
+```html
+<!-- Good: the default human language has been specified -->
+<!DOCTYPE html>
+<html lang="fr">
+```
 
 ## <font color="#900"> AX_HTML_02: </font> An element's ID must be unique in the DOM
 

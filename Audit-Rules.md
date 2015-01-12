@@ -204,6 +204,31 @@ The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#scope) has more informat
 
 ## <font color="#900"> AX_ARIA_12: </font> This element does not support ARIA roles, states and properties
 
+# HTML
+
+## <font color="#900"> AX_HTML_01: </font> The web page should have the content's human language indicated in the markup
+
+## <font color="#900"> AX_HTML_02: </font> An element's ID must be unique in the DOM
+
+**Bad:**
+
+```html
+<!-- Bad: the id 'trout' should only occur once in the "page" -->
+<input type="radio" id="trout" name="trout" value="rainbow"/>
+<input type="radio" id="trout" name="trout" value="brook"/>
+<input type="radio" id="trout" name="trout" value="lake"/>
+```
+
+**Good:**
+
+```html
+<!-- Good: each id is unique -->
+<input type="radio" id="trout1" name="trout" value="rainbow"/>
+<input type="radio" id="trout2" name="trout" value="brook"/>
+<input type="radio" id="trout3" name="trout" value="lake"/>
+```
+The [HTML5 spec](http://www.w3.org/TR/html5/dom.html#the-id-attribute) has more information on the `id` attribute.
+
 # Text
 
 ## <font color="#900"> AX_TEXT_01: </font> Controls and media elements should have labels

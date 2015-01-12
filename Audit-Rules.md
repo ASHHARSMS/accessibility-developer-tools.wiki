@@ -199,8 +199,57 @@ The required context role defines the owning container where a role is allowed.
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#scope) has more information on "Required Context Role"
 
 ## <font color="#900"> AX_ARIA_10: </font> This element has an unsupported ARIA attribute
+Many ARIA attributes (states and properties) can only be used on elements with particular roles.
+
+For example `aria-posinset` is only supported by `listitem`, `option`, `menuitemradio`, `radio` and
+`treeitem`.
+
+
+**Bad:**
+
+```html
+<!-- Bad: the radio role does not support the aria-required property -->
+<ul role="radiogroup" aria-labelledby="foo"> 
+    <li aria-required="true" tabindex="-1" role="radio" aria-checked="false">Rainbow Trout</li> 
+    <li aria-required="true" tabindex="-1" role="radio" aria-checked="false">Brook Trout</li>
+    <li aria-required="true" tabindex="0" role="radio" aria-checked="true">Lake Trout</li>
+</ul>
+```
+
+**Good:**
+
+```html
+<!-- Good: the radiogroup role does support the aria-required property -->
+<ul role="radiogroup" aria-required="true" aria-labelledby="foo">
+    <li tabindex="-1" role="radio" aria-checked="false">Rainbow Trout</li>
+    <li tabindex="-1" role="radio" aria-checked="false">Brook Trout</li>
+    <li tabindex="0" role="radio" aria-checked="true">Lake Trout</li>
+</ul>
+```
+
+The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#supportedState) has more information on "Supported States and Properties"
 
 ## <font color="#900"> AX_ARIA_11: </font> This element has an invalid ARIA attribute
+
+This audit rule  will warn you if it finds an `aria-*` attribute that is not listed in the [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#state_prop_def).
+
+**Bad:**
+
+```html
+<!-- Bad: Labeled using incorrectly spelled aria-labeledby -->
+<div id="address_label">Enter your address</div>
+<input aria-labeledby="address_label">
+```
+
+> _Note_: The attribute is spelled `aria-labelledby`, with two 'l's. This is to maintain consistency with existing accessibility APIs. In practice, the US spelling `aria-labeledby` is recognised by most browsers, but it should not be relied on.
+
+**Good:**
+
+```html
+<!-- Good: Labeled using correctly spelled aria-labelledby -->
+<div id="address_label">Enter your address</div>
+<input aria-labelledby="address_label">
+```
 
 ## <font color="#900"> AX_ARIA_12: </font> This element does not support ARIA roles, states and properties
 

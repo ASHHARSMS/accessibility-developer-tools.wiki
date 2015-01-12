@@ -79,6 +79,23 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#requiredState) has more information on "Required States and Properties"
 
 ## <font color="#900"> AX_ARIA_04: </font> ARIA state and property values must be valid
+The values of ARIA states and properties must be of the correct type.
+
+**Bad:**
+
+```html
+<!-- Bad: the aria-hidden state is of type true/false -->
+<span aria-hidden="yes">foo</span>
+```
+
+**Good:**
+
+```html
+<!-- Good: the aria-hidden state is of type true/false -->
+<span aria-hidden="true">foo</span>
+```
+
+The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#propcharacteristic_value) has more information on attribute value types.
 
 ## <font color="#900"> AX_ARIA_05: </font> `role=main` should only appear on significant elements
 
@@ -155,7 +172,7 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#mustContain) has more information on "Required Owned Elements"
 
 ## <font color="#900"> AX_ARIA_09: </font> Elements with ARIA roles must be in the correct scope
-The required context role defines the owning container where this role is allowed.
+The required context role defines the owning container where a role is allowed.
 
 **Bad:**
 

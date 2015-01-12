@@ -108,6 +108,8 @@ If the relationship is represented in the DOM, do not use aria-owns.
 </ul>
 ```
 
+The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-owns) has more information on `aria-owns`.
+
 ## <font color="#900"> AX_ARIA_07: </font> An element's ID must not be present in more that one aria-owns attribute at any time
 
 **Bad:**
@@ -124,6 +126,41 @@ If the relationship is represented in the DOM, do not use aria-owns.
     <li role="option" tabindex="-1">Lake Trout</li>
 </ul>
 ```
+
+The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-owns) has more information on `aria-owns`.
+
+## <font color="#900"> AX_ARIA_08: </font> Elements with ARIA roles must ensure required owned elements are present
+**Bad:**
+
+```html
+<!-- Bad: the radiogroup role must own elements with role radio -->
+<ul role="radiogroup" aria-labelledby="foo"> 
+    <li id="radio1" tabindex="-1">Rainbow Trout</li> 
+    <li id="radio2" tabindex="-1">Brook Trout</li>
+    <li id="radio3" tabindex="0">Lake Trout</li>
+</ul>
+```
+
+**Good:**
+
+```html
+<!-- Good: the radiogroup role must own elements with role radio -->
+<ul role="radiogroup" aria-labelledby="foo"> 
+    <li id="radio1" tabindex="-1" role="radio" aria-checked="false">Rainbow Trout</li> 
+    <li id="radio2" tabindex="-1" role="radio" aria-checked="false">Brook Trout</li>
+    <li id="radio3" tabindex="0" role="radio" aria-checked="true">Lake Trout</li>
+</ul>
+```
+
+The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#mustContain) has more information on "Required Owned Elements"
+
+## <font color="#900"> AX_ARIA_09: </font> Elements with ARIA roles must be in the correct scope
+
+## <font color="#900"> AX_ARIA_10: </font> This element has an unsupported ARIA attribute
+
+## <font color="#900"> AX_ARIA_11: </font> This element has an invalid ARIA attribute
+
+## <font color="#900"> AX_ARIA_12: </font> This element does not support ARIA roles, states and properties
 
 # Text
 

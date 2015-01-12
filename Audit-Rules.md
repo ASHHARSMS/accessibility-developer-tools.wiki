@@ -83,8 +83,47 @@ The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#requiredState) has more 
 ## <font color="#900"> AX_ARIA_05: </font> `role=main` should only appear on significant elements
 
 ## <font color="#900"> AX_ARIA_06: </font> `aria-owns` should not be used if ownership is implicit in the DOM
+If the relationship is represented in the DOM, do not use aria-owns.
+
+**Bad:**
+
+```html
+<!-- Bad: the ownership is implicit in the DOM structure (each radio is a descendant of the radiogroup) -->
+<ul role="radiogroup" aria-labelledby="foo" aria-owns="radio1 radio2 radio3"> 
+    <li id="radio1" tabindex="-1" role="radio" aria-checked="false">Rainbow Trout</li> 
+    <li id="radio2" tabindex="-1" role="radio" aria-checked="false">Brook Trout</li>
+    <li id="radio3" tabindex="0" role="radio" aria-checked="true">Lake Trout</li>
+</ul>
+```
+
+**Good:**
+
+```html
+<!-- Good: The combobox does not own the listbox in the DOM so aria-owns is used to represent this relationship -->
+<input type="text" role="combobox" aria-labelledby="foo" aria-owns="list1"/>
+<ul id="list1" aria-expanded="true" role="listbox">
+    <li role="option" tabindex="-1">Rainbow Trout</li>
+    <li role="option" tabindex="-1">Brook Trout</li>
+    <li role="option" tabindex="-1">Lake Trout</li>
+</ul>
+```
 
 ## <font color="#900"> AX_ARIA_07: </font> An element's ID must not be present in more that one aria-owns attribute at any time
+
+**Bad:**
+
+```html
+<!-- Bad: list1 is owned by two comboboxes -->
+<input id="combo1" type="text" role="combobox" aria-labelledby="foo" aria-owns="list1"/>
+
+<input id="combo2" type="text" role="combobox" aria-labelledby="foo" aria-owns="list1"/>
+
+<ul id="list1" aria-expanded="true" role="listbox">
+    <li role="option" tabindex="-1">Rainbow Trout</li>
+    <li role="option" tabindex="-1">Brook Trout</li>
+    <li role="option" tabindex="-1">Lake Trout</li>
+</ul>
+```
 
 # Text
 

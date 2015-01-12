@@ -155,6 +155,31 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#mustContain) has more information on "Required Owned Elements"
 
 ## <font color="#900"> AX_ARIA_09: </font> Elements with ARIA roles must be in the correct scope
+The required context role defines the owning container where this role is allowed.
+
+**Bad:**
+
+```html
+<!-- Bad: the listitem role must be owned by an element with role list -->
+<div> 
+    <span role="listitem">Rainbow Trout</span> 
+    <span role="listitem">Brook Trout</span>
+    <span role="listitem">Lake Trout</span>
+</div>
+```
+
+**Good:**
+
+```html
+<!-- Good: the listitem role must be owned by an element with role list -->
+<div role="list"> 
+    <span role="listitem">Rainbow Trout</span> 
+    <span role="listitem">Brook Trout</span>
+    <span role="listitem">Lake Trout</span>
+</div>
+```
+
+The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#scope) has more information on "Required Context Role"
 
 ## <font color="#900"> AX_ARIA_10: </font> This element has an unsupported ARIA attribute
 

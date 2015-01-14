@@ -530,7 +530,7 @@ The `tabindex` attribute allows the author to specify an alternative tab order. 
 
 It is recommended that authors avoid positive values for the `tabindex` attribute because it is all too easy to confuse users and create a form with usability and [accessibility problems](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#navigation-mechanisms-focus-order).
 
-You can read more about using the `tabindex` attribute [here](#tabindex+usage).
+You can read more about using the `tabindex` attribute [here](#tabindex-usage).
 
 # Color
 

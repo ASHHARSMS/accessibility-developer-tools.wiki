@@ -519,16 +519,26 @@ Keyboard users move focus from one form control to the next by using the tab key
 <a href="#three" id="link3">Link 3</a>
 ```
 
-The `tabindex` attribute allows the author to specify an alternative tab order. Elements with a higher `tabindex` value will receive focus first. For example:
+The `tabindex` attribute allows the author to specify an alternative tab order. Elements with a `tabindex` value greater than zero will receive focus in numerical order, ahead of focusable elements with a `tabindex` of zero. For example:
 
 ```html
-<!-- Overridden tab order: focus moves from link3 to link1 to link2 -->
-<a tabindex="2" href="#one" id="link1">Link 1</a>
-<a tabindex="1" href="#two" id="link2">Link 2</a>
-<a tabindex="3" href="#three" id="link3">Link 3</a>
+<!-- Overridden tab order: focus order is: 
+     1. link3
+     2. link2
+     3. link4
+     4. link1
+     5. div1
+-->
+<a href="#one" id="link1">Link 1 - implicit tabindex of 0</a>
+<div tabindex="0" id="div1">Div 1</div>
+<a tabindex="2" href="#two" id="link2">Link 2</a>
+<a tabindex="1" href="#three" id="link3">Link 3</a>
+<a tabindex="2" href="#four" id="link4">Link 4</a>
 ```
 
-It is recommended that authors avoid positive values for the `tabindex` attribute because it is all too easy to confuse users and create a form with usability and [accessibility problems](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#navigation-mechanisms-focus-order).
+([Try this out](http://jsbin.com/wawutoyibo).)
+
+It is recommended that authors avoid positive values for the `tabindex` attribute because it is brittle (any focusable elements added to the page without an explicit `tabindex` value greater than zero will come last in the tab order) and can easily result in a page which is extremely difficult to navigate, causing [accessibility problems](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#navigation-mechanisms-focus-order).
 
 You can read more about using the `tabindex` attribute [here](#tabindex-usage).
 

@@ -270,6 +270,12 @@ This is often because they are not visible, for example `meta`, `html`, `script`
 <meta charset="UTF-8">
 ```
 
+# Audio
+
+## <font color="#900"> AX_AUDIO_01: </font> Audio elements should have controls
+
+stub
+
 # HTML
 
 ## <font color="#900"> AX_HTML_01: </font> The web page should have the content's human language indicated in the markup
@@ -408,6 +414,16 @@ The image may be hidden from assistive technology by either setting an empty `al
 Basic alternative content can be provided via the `alt` value (also used as fallback content in many contexts, such as when the image doesn't load, or by web crawlers), and a longer description may be provided using `aria-describedby`.
 
 ## <font color="#900"> AX_TEXT_03: </font> Labels should only contain one control or link
+
+stub
+
+## <font color="#900"> AX_TEXT_04: </font> The purpose of each link should be clear from the link text
+
+stub
+
+# Title
+
+## <font color="#900"> AX_TITLE_01: </font> The web page should have a title that describes topic or purpose
 
 stub
 

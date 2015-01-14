@@ -496,6 +496,7 @@ Elements which have click handlers but are not focusable can not be used by keyb
 
 To make an element focusable, you can either set the `tabindex` property, or use an element type which is inherently focusable.
 
+### tabindex usage
 `tabindex` may be used in one of the following ways:
 
   * `tabindex="0"` will put the element in the document's tab order in its 'natural' (i.e. DOM) order.
@@ -509,7 +510,27 @@ Elements which are inherently focusable are:
 
 ## <font color="#900"> AX_FOCUS_03: </font> Avoid positive integer values for tabIndex
 
-_stub_
+Keyboard users move focus from one form control to the next by using the tab key. By default focus order is determined by source order. For example:
+
+```html
+<!-- Natural tab order: focus moves from link1 to link2 to link3 -->
+<a href="#one" id="link1">Link 1</a>
+<a href="#two" id="link2">Link 2</a>
+<a href="#three" id="link3">Link 3</a>
+```
+
+The `tabindex` attribute allows the author to specify an alternative tab order. Elements with a higher `tabindex` value will receive focus first. For example:
+
+```html
+<!-- Overridden tab order: focus moves from link3 to link1 to link2 -->
+<a tabindex="2" href="#one" id="link1">Link 1</a>
+<a tabindex="1" href="#two" id="link2">Link 2</a>
+<a tabindex="3" href="#three" id="link3">Link 3</a>
+```
+
+It is recommended that authors avoid positive values for the `tabindex` attribute because it is all too easy to confuse users and create a form with usability and [accessibility problems](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#navigation-mechanisms-focus-order).
+
+You can read more about using the `tabindex` attribute [here](#tabindex+usage).
 
 # Color
 

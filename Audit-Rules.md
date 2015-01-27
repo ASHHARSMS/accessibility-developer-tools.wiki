@@ -127,7 +127,7 @@ If the relationship is represented in the DOM, do not use aria-owns.
 
 The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-owns) has more information on `aria-owns`.
 
-## <font color="#900"> AX_ARIA_07: </font> An element's ID must not be present in more that one aria-owns attribute at any time
+## <font color="#900"> AX_ARIA_07: </font> An element's ID must not be present in more than one aria-owns attribute at any time
 
 **Bad:**
 

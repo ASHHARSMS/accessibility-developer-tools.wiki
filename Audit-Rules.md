@@ -1,6 +1,6 @@
 # ARIA
 
-## <font color="#900"> AX_ARIA_01: </font> Elements with ARIA roles must use a valid, non-abstract ARIA role
+## AX_ARIA_01: Elements with ARIA roles must use a valid, non-abstract ARIA role
 
 **Good:**
 
@@ -21,7 +21,7 @@ The ARIA roles model requires that elements with a `role` attribute use a valid,
 
 You can find a list of valid ARIA roles, along with descriptions and information on additional required attributes, on the [WAI-ARIA site](http://www.w3.org/TR/wai-aria/roles#roles_categorization).
 
-## <font color="#900"> AX_ARIA_02: </font> `aria-labelledby` attributes should refer to an element which exists in the DOM
+## AX_ARIA_02: `aria-labelledby` attributes should refer to an element which exists in the DOM
 
 **Good:**
 
@@ -60,7 +60,7 @@ You can find a list of valid ARIA roles, along with descriptions and information
 
 The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-labelledby) has more information on `aria-labelledby`.
 
-## <font color="#900"> AX_ARIA_03: </font> Elements with ARIA roles must have all required attributes for that role
+## AX_ARIA_03: Elements with ARIA roles must have all required attributes for that role
 
 **Good:**
 
@@ -78,7 +78,7 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#requiredState) has more information on "Required States and Properties"
 
-## <font color="#900"> AX_ARIA_04: </font> ARIA state and property values must be valid
+## AX_ARIA_04: ARIA state and property values must be valid
 The values of ARIA states and properties must be of the correct type.
 
 **Bad:**
@@ -97,9 +97,9 @@ The values of ARIA states and properties must be of the correct type.
 
 The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#propcharacteristic_value) has more information on attribute value types.
 
-## <font color="#900"> AX_ARIA_05: </font> `role=main` should only appear on significant elements
+## AX_ARIA_05: `role=main` should only appear on significant elements
 
-## <font color="#900"> AX_ARIA_06: </font> `aria-owns` should not be used if ownership is implicit in the DOM
+## AX_ARIA_06: `aria-owns` should not be used if ownership is implicit in the DOM
 If the relationship is represented in the DOM, do not use aria-owns.
 
 **Bad:**
@@ -127,7 +127,7 @@ If the relationship is represented in the DOM, do not use aria-owns.
 
 The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-owns) has more information on `aria-owns`.
 
-## <font color="#900"> AX_ARIA_07: </font> An element's ID must not be present in more than one aria-owns attribute at any time
+## AX_ARIA_07: An element's ID must not be present in more than one aria-owns attribute at any time
 
 **Bad:**
 
@@ -146,7 +146,7 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 
 The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-owns) has more information on `aria-owns`.
 
-## <font color="#900"> AX_ARIA_08: </font> Elements with ARIA roles must ensure required owned elements are present
+## AX_ARIA_08: Elements with ARIA roles must ensure required owned elements are present
 **Bad:**
 
 ```html
@@ -171,7 +171,7 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#mustContain) has more information on "Required Owned Elements"
 
-## <font color="#900"> AX_ARIA_09: </font> Elements with ARIA roles must be in the correct scope
+## AX_ARIA_09: Elements with ARIA roles must be in the correct scope
 The required context role defines the owning container where a role is allowed.
 
 **Bad:**
@@ -198,7 +198,7 @@ The required context role defines the owning container where a role is allowed.
 
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#scope) has more information on "Required Context Role"
 
-## <font color="#900"> AX_ARIA_10: </font> This element has an unsupported ARIA attribute
+## AX_ARIA_10: This element has an unsupported ARIA attribute
 Many ARIA attributes (states and properties) can only be used on elements with particular roles.
 
 For example `aria-posinset` is only supported by `listitem`, `option`, `menuitemradio`, `radio` and
@@ -229,7 +229,7 @@ For example `aria-posinset` is only supported by `listitem`, `option`, `menuitem
 
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#supportedState) has more information on "Supported States and Properties"
 
-## <font color="#900"> AX_ARIA_11: </font> This element has an invalid ARIA attribute
+## AX_ARIA_11: This element has an invalid ARIA attribute
 
 This audit rule  will warn you if it finds an `aria-*` attribute that is not listed in the [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#state_prop_def).
 
@@ -251,7 +251,7 @@ This audit rule  will warn you if it finds an `aria-*` attribute that is not lis
 <input aria-labelledby="address_label">
 ```
 
-## <font color="#900"> AX_ARIA_12: </font> This element does not support ARIA roles, states and properties
+## AX_ARIA_12: This element does not support ARIA roles, states and properties
 
 Some HTML elements should not be given ARIA attributes.
 This is often because they are not visible, for example `meta`, `html`, `script`, `style`.
@@ -272,13 +272,13 @@ This is often because they are not visible, for example `meta`, `html`, `script`
 
 # Audio
 
-## <font color="#900"> AX_AUDIO_01: </font> Audio elements should have controls
+## AX_AUDIO_01: Audio elements should have controls
 
 stub
 
 # HTML
 
-## <font color="#900"> AX_HTML_01: </font> The web page should have the content's human language indicated in the markup
+## AX_HTML_01: The web page should have the content's human language indicated in the markup
 
 [WCAG 2.0, Guideline 3.1.1](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#meaning-doc-lang-id) requires that
 > "The default human language of each Web page can be programmatically determined"
@@ -299,7 +299,7 @@ stub
 <html lang="fr">
 ```
 
-## <font color="#900"> AX_HTML_02: </font> An element's ID must be unique in the DOM
+## AX_HTML_02: An element's ID must be unique in the DOM
 
 **Bad:**
 
@@ -322,7 +322,7 @@ The [HTML5 spec](http://www.w3.org/TR/html5/dom.html#the-id-attribute) has more 
 
 # Text
 
-## <font color="#900"> AX_TEXT_01: </font> Controls and media elements should have labels
+## AX_TEXT_01: Controls and media elements should have labels
 
 **Good:**
 
@@ -382,7 +382,7 @@ Assistive technology will speak the name of a form element only if it is labelle
 
 The [WAI ARIA text alternative computation guide](http://www.w3.org/TR/wai-aria-implementation/#mapping_additional_nd_te) outlines what user agents should do to calculate a text alternative for an element.
 
-## <font color="#900"> AX_TEXT_02: </font> Images should have an alt attribute, unless they have an ARIA role of "presentation"
+## AX_TEXT_02: Images should have an alt attribute, unless they have an ARIA role of "presentation"
 
 **Good:**
 
@@ -413,29 +413,29 @@ The image may be hidden from assistive technology by either setting an empty `al
 
 Basic alternative content can be provided via the `alt` value (also used as fallback content in many contexts, such as when the image doesn't load, or by web crawlers), and a longer description may be provided using `aria-describedby`.
 
-## <font color="#900"> AX_TEXT_03: </font> Labels should only contain one control or link
+## AX_TEXT_03: Labels should only contain one control or link
 
 stub
 
-## <font color="#900"> AX_TEXT_04: </font> The purpose of each link should be clear from the link text
+## AX_TEXT_04: The purpose of each link should be clear from the link text
 
 stub
 
 # Title
 
-## <font color="#900"> AX_TITLE_01: </font> The web page should have a title that describes topic or purpose
+## AX_TITLE_01: The web page should have a title that describes topic or purpose
 
 stub
 
 # Image
 
-## <font color="#900"> AX_IMAGE_01: </font> Meaningful images should not be used in element backgrounds
+## AX_IMAGE_01: Meaningful images should not be used in element backgrounds
 
 High-contrast mode on many browsers causes the background images to be disabled.  This causes any images that are used as backgrounds in an element to not be visible.  If possible, images should be used in the `<img>` tag so they are always visible.  Note that sprites (an image that contains multiple images, often used for application icons) can still be used with an `<img>` tag.  See [Techniques for High-Contrast-Friendly Icons](http://yaccessibilityblog.com/library/high-contrast-friendly-icons.html).
 
 # Focus
 
-## <font color="#900"> AX_FOCUS_01: </font> These elements are focusable but either invisible or obscured by another element
+## AX_FOCUS_01: These elements are focusable but either invisible or obscured by another element
 
 An element which is inaccessible to a user using a mouse, but accessible to a user using the keyboard, often indicates that the element should be invisible to all users. This may be achieved by either making the element invisible using CSS `display: none` or `visibility: hidden`, or if the element is intended to be partially obscured but unusable then it can be hidden from assistive technology using the `aria-hidden` attribute.
 
@@ -461,7 +461,7 @@ Note: this warning may be shown when a focusable element has zero area due to it
 </a>
 ```
 
-## <font color="#900"> AX_FOCUS_02: </font> Elements with onclick handlers must be focusable
+## AX_FOCUS_02: Elements with onclick handlers must be focusable
 
 **Good:**
 
@@ -508,7 +508,7 @@ Elements which are inherently focusable are:
   * `<input>`, `<button>`, `<select>` and `<textarea>` elements which are not disabled, and
   * `<a>` or `<area>` elements with an `href` attribute.
 
-## <font color="#900"> AX_FOCUS_03: </font> Avoid positive integer values for tabIndex
+## AX_FOCUS_03: Avoid positive integer values for tabIndex
 
 Keyboard users move focus from one form control to the next by using the tab key. By default focus order is determined by source order. For example:
 
@@ -544,7 +544,7 @@ You can read more about using the `tabindex` attribute [here](#tabindex-usage).
 
 # Color
 
-## <font color="#900"> AX_COLOR_01: </font> Text elements should have a reasonable contrast ratio
+## AX_COLOR_01: Text elements should have a reasonable contrast ratio
 
 **Good:**
 
@@ -587,7 +587,7 @@ To debug contrast ratio problems, or if you wish to adhere to the more stringent
 
 # Video
 
-## <font color="#900"> AX_VIDEO_01: </font> Video elements should use `<track>` elements to provide captions 
+## AX_VIDEO_01: Video elements should use `<track>` elements to provide captions 
 
 **Good:**
 

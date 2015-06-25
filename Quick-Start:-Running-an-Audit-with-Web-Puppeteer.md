@@ -2,10 +2,10 @@
 
 ## Web Puppeteer Initial Setup
 If you have write access to the web server that hosts the application you want to test:
-* Follow the [Web Puppeteer Quick Start Guide](https://code.google.com/p/puppeteer/wiki/QuickStart) to set up an initial puppeteer test.
+* Follow the [Web Puppeteer Quick Start Guide](https://github.com/google/puppeteer/blob/master/wiki/QuickStart.md) to set up an initial puppeteer test.
 
 If you *don't* have write access to the web server that hosts your application:
-* Follow the [Web Puppeteer Proxy Configuration Guide](https://code.google.com/p/puppeteer/wiki/ProxyConfiguration) to set up a puppeteer test using a proxy.
+* Follow the [Web Puppeteer Proxy Configuration Guide](https://github.com/google/puppeteer/blob/master/wiki/ProxyConfiguration.md) to set up a puppeteer test using a proxy.
 
 ## Running an Accessibility Audit
 

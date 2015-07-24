@@ -9,6 +9,11 @@ We have a two-phase release process:
 1. `prerelease`
 2. `release`
 
+## Start `ssh-agent`
+Before running any `grunt release` tasks, it's a good idea to make sure you're correctly authenticated using SSH keys and that `ssh-agent` is running: https://help.github.com/articles/generating-ssh-keys/
+
+This will avoid getting to the end of the script and then mis-typing your ssh passphrase!
+
 ## `prerelease`
 
 * Check that everything is up to date:

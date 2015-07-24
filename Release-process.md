@@ -33,6 +33,8 @@ a11y-devtools % grunt release:premajor # for a major release
 ```
 ## `release`
 
+This should happen two weeks after the last `prerelease` task was run.
+
 * Bring the `release` branch up to date with the last release candidate. Check the correct release tag by looking at the latest draft release and finding the most recent tag with that version. For example, if the latest draft release is for `2.8.0` and there are tags `v2.8.0-rc.0` and `v2.8.0-rc.1`, choose the latter.
 
 ```zsh

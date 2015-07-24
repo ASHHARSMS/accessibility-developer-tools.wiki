@@ -46,3 +46,7 @@ a11y-devtools % grunt release:patch # for a patch release, or
 a11y-devtools % grunt release:minor # for a minor release, or
 a11y-devtools % grunt release:major # for a major release
 ```
+
+* Bring `master` up to date with `release` (to keep `dist/axs_testing.js` up to date).
+
+This can be done either via the interface or via the command line. 

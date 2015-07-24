@@ -56,4 +56,4 @@ a11y-devtools % grunt release:major # for a major release
 
 * Bring `master` up to date with `release` (to keep `dist/axs_testing.js` up to date).
 
-This can be done either via the interface or via the command line. 
+This can be done either via the interface or via the command line. Note that you will likely need to do a manual merge for the Changelog, assuming there have been commits since the prerelease was cut.

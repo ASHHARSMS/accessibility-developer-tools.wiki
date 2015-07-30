@@ -639,3 +639,106 @@ To debug contrast ratio problems, or if you wish to adhere to the more stringent
 Some modern browsers support the `<track>` element, which can be used to provide ccaption and subtitle tracks. Providing captions (as opposed to subtitles, which are in a language other than the language spoken in the video) makes the video accessible to deaf and hard-of-hearing users.
 
 > _Note_: support for the `<track>` element is very new, so if you need to support more than just the most up-to-date browsers, you will need to use an alternate mechanism for providing captions. Currently, `<track>` elements are available Internet Explorer 10 and Chrome 18 onwards.
+
+# Table
+
+## AX_TABLE_01
+### Non-presentation tables must have headers
+
+The headers can be either on the top row, the left column or in a grid layout. This is a requirement for Section 508 compliance: [1194.22g](http://www.section508.gov/content/learn/standards/quick-reference-guide#1194.22g)
+
+**Good:**
+
+```html
+<!-- Good: Table has header row -->
+<table> 
+  <tr>
+    <th>Header</th>
+    <th>Header</th>
+    <th>Header</th>
+  </tr>
+  <tr>
+    <td>Cell</td>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+</table>
+
+<!-- Good: Table has header column -->
+<table> 
+  <tr>
+    <th>Header</th>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+  <tr>
+    <th>Header</th>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+</table>
+
+<!-- Good: Table has grid layout -->
+<table> 
+  <tr>
+    <td>Cell</td>
+    <th>Header</th>
+    <th>Header</th>
+  </tr>
+  <tr>
+    <th>Header</th>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+  <tr>
+    <th>Header</th>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+</table>
+```
+
+**Bad:**
+```html
+<!-- Bad: Table has incomplete header row -->
+<table> 
+  <tr>
+    <th>Header</th>
+    <th>Header</th>
+    <td>Cell</td>
+  </tr>
+  <tr>
+    <td>Cell</td>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+</table>
+
+<!-- Good: Table has incomplete header column -->
+<table> 
+  <tr>
+    <td>Cell</td>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+  <tr>
+    <th>Header</th>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+</table>
+
+<!-- Bad: Table has no headers -->
+<table> 
+  <tr>
+    <td>Cell</td>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+  <tr>
+    <td>Cell</td>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+</table>
+```

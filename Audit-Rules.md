@@ -430,6 +430,12 @@ The image may be hidden from assistive technology by either setting an empty `al
 
 Basic alternative content can be provided via the `alt` value (also used as fallback content in many contexts, such as when the image doesn't load, or by web crawlers), and a longer description may be provided using `aria-describedby`.
 
+## AX_TEXT_03
+### Labels should only contain one labelable element
+
+stub
+
+
 ## AX_TEXT_04
 ### The purpose of each link should be clear from the link text
 

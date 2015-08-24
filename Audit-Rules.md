@@ -649,8 +649,9 @@ Some modern browsers support the `<track>` element, which can be used to provide
 # Table
 
 ## AX_TABLE_01
-### Non-presentation tables must have headers
+### Tables must have appropriate headers
 
+#### Data Tables
 The headers can be either on the top row, the left column or in a grid layout. This is a requirement for Section 508 compliance: [1194.22g](http://www.section508.gov/content/learn/standards/quick-reference-guide#1194.22g)
 
 **Good:**
@@ -740,6 +741,46 @@ The headers can be either on the top row, the left column or in a grid layout. T
     <td>Cell</td>
     <td>Cell</td>
     <td>Cell</td>
+  </tr>
+  <tr>
+    <td>Cell</td>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+</table>
+```
+
+#### Tables used for layout
+
+Presentational tables cannot have headers.
+
+**Good:**
+
+```html
+<!-- Good: Table has no headers -->
+<table role="presentation"> 
+  <tr>
+    <td>Cell</td>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+  <tr>
+    <td>Cell</td>
+    <td>Cell</td>
+    <td>Cell</td>
+  </tr>
+</table>
+```
+
+**Bad:**
+
+```html
+<!-- Bad: Table has headers -->
+<table role="presentation"> 
+  <tr>
+    <th>Header</th>
+    <th>Header</th>
+    <th>Header</th>
   </tr>
   <tr>
     <td>Cell</td>

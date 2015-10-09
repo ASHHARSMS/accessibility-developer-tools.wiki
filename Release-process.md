@@ -14,6 +14,13 @@ Before running any `grunt release` tasks, it's a good idea to make sure you're c
 
 This will avoid getting to the end of the script and then mis-typing your ssh passphrase!
 
+```zsh
+% eval "$(ssh-agent -s)" # start the ssh-agent in the background
+Agent pid 59566
+
+% ssh-add ~/.ssh/id_rsa #Add your SSH key to the ssh-agent
+```
+
 ## `prerelease`
 
 * Check that everything is up to date:

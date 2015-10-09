@@ -22,7 +22,8 @@ a11y-devtools % rm -rf node_modules && npm cache clean && npm install # if closu
 a11y-devtools % npm update # otherwise
 a11y-devtools % git checkout master
 a11y-devtools % git fetch
-a11y-devtools % git reset --hard origin/master # in case your local copy got into a weird state
+a11y-devtools % export UPSTREAM=upstream # Or whatever you called your upstream remote 
+a11y-devtools % git reset --hard $UPSTREAM/master # in case your local copy got into a weird state
 ```
 
 * Run the `prerelease` grunt task from `master`:

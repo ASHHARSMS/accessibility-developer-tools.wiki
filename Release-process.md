@@ -39,6 +39,14 @@ a11y-devtools % grunt release:prerelease # for a patch release, or
 a11y-devtools % grunt release:preminor # for a minor release, or
 a11y-devtools % grunt release:premajor # for a major release
 ```
+
+### Bumping the RC version
+
+* If you've already created a release candidate, always run the `prerelease` task to bump the RC version. For example, to go from `2.10.0-rc.0` to `2.10.0-rc.1`, update your `master` branch as above, and then run 
+```zsh
+a11y-devtools % grunt release:prerelease
+```
+
 ## `release`
 
 This should happen two weeks after the last `prerelease` task was run.

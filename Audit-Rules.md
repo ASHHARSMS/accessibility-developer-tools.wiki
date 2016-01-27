@@ -350,9 +350,6 @@ The [HTML5 spec](http://www.w3.org/TR/html5/dom.html#the-id-attribute) has more 
 <!-- Good: Labeled using aria-label -->
 <input aria-label="Enter your address">
 
-<!-- Good: Using placeholder text -->
-<input placeholder="Enter your address">
-
 <!-- Good: using label/for= -->
 <label for="address">Enter your address</label>
 <input id="address">
@@ -379,10 +376,12 @@ The [HTML5 spec](http://www.w3.org/TR/html5/dom.html#the-id-attribute) has more 
 ```html
 <div>
   Enter your address:
-  <input id="address">                <!-- Bad: label not associated with control -->
+  <input id="address">                    <!-- Bad: label not associated with control -->
 </div>
 
-<button class="enter_site"></button>  <!-- Bad: button has no text description -->
+<button class="enter_site"></button>      <!-- Bad: button has no text description -->
+
+<input placeholder="Enter your address">  <!-- Bad: placeholder is used in place of a label -->
 ```
 
 Unlabelled controls cause problems for users of assistive technology, as it can be unclear what the purpose of the control is. Particularly in cases where the label is not near the control in the document order, the user may have no way of knowing what the control is for.
@@ -393,7 +392,6 @@ Assistive technology will speak the name of a form element only if it is labelle
   * `aria-label` attribute
   * HTML `<label>`
   * `alt` attribute, for `<img>` or `<input type='img'>` elements
-  * `placeholder` attribute for text boxes
   * `title` attribute as a last resort.
 
 The [WAI ARIA text alternative computation guide](http://www.w3.org/TR/wai-aria-implementation/#mapping_additional_nd_te) outlines what user agents should do to calculate a text alternative for an element.

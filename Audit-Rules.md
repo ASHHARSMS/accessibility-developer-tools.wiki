@@ -282,6 +282,12 @@ This is often because they are not visible, for example `meta`, `html`, `script`
 <meta charset="UTF-8">
 ```
 
+## AX_ARIA_13
+
+### A tabpanel should be related to a tab via aria-controls or aria-labelledby
+
+stub
+
 # Audio
 
 ## AX_AUDIO_01
@@ -787,3 +793,10 @@ Presentational tables cannot have headers.
   </tr>
 </table>
 ```
+
+# Tooltip
+
+## AX_TOOLTIP_01
+### Elements with role=tooltip should have a corresponding element with aria-describedby
+
+stub

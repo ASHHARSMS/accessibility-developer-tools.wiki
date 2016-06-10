@@ -1,4 +1,4 @@
-[Web Puppeteer](https://code.google.com/p/puppeteer/) is a testing framework for testing web applications with JavaScript. It has the advantage of being easy to set up, so you can use it to quickly get started running accessibility audits on your web pages.
+[Web Puppeteer](https://github.com/google/puppeteer) is a testing framework for testing web applications with JavaScript. It has the advantage of being easy to set up, so you can use it to quickly get started running accessibility audits on your web pages.
 
 ## Web Puppeteer Initial Setup
 If you have write access to the web server that hosts the application you want to test:
